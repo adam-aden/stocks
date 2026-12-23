@@ -61,35 +61,36 @@ stock = Inventory()
 
 while True:
     print("1.add item 2.sale off 3.full stock 4.show 5.save 6.load 7.exit")
-    x = input("type: ")
+    c = input("type: ")
 
-    if x == "1":
+    if c == "1":
         y = input("enter name (item)")
-        x = input("enter volue")
+        x = input("enter value")
         stock.add_stock(y, x)
+        print(f"add {y}, {x} succses")
         print()
 
-    if x == "2":
-        y = input("enter name (item)")
+    elif c == "2":
+        y = input("enter name(item)")
         x = input("enter how many you sale off")
         print(stock.sale_off(y, x))
         print()
 
-    if x == "3":
+    elif c == "3":
         y = input("enter name(item)")
         x = input("how many you want to add")
         print(stock.full_up(y, x))
         print()
 
-    if x == "4":
+    elif c == "4":
         print(stock.show())
         print()
 
-    if x == "5":
+    elif c == "5":
         stock.save("stock.txt")
         print(stock.show())
 
-    if x == "6":
+    elif c == "6":
         try:
             stock.load("stock.txt")
             print(stock.show())
@@ -97,5 +98,5 @@ while True:
         except FileNotFoundError:
             print("file not found")
 
-    if x == "7":
+    elif c == "7":
         break
